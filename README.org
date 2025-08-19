@@ -1,0 +1,40 @@
+#+title: consult-cscope
+
+=consult-cscope= provides [[http://cscope.sourceforge.net/][cscope]] support for the [[https://github.com/minad/consult][consult]] for Emacs.
+
+* Available commands
+
+- =consult-cscope-symbol=: find this symbol
+- =consult-cscope-definition=: find this global definition
+- =consult-cscope-called-by=: find functions called by this function
+- =consult-cscope-calling=: find functions calling this function
+- =consult-cscope-text=: find this text string
+- =consult-cscope-egrep=: find this egrep pattern
+- =consult-cscope-file=: find this file
+- =consult-cscope-including=: find files including this file
+- =consult-cscope-pop=: pop back to where =cscope= was last invoked
+
+* Configuration
+
+** Use-package example
+
+#+begin_src emacs-lisp
+(use-package consult-cscope
+  :hook (c-mode-common . consult-cscope-mode)
+  :bind (:map c-mode-base-map
+	      ("C-c c s" . consult-cscope-symbol)
+	      ("C-c c g" . consult-cscope-definition)
+	      ("C-c c d" . consult-cscope-calledby)
+	      ("C-c c c" . consult-cscope-calling)
+	      ("C-c c t" . consult-cscope-text)
+	      ("C-c c e" . consult-cscope-egrep)
+	      ("C-c c f" . consult-cscope-file)
+	      ("C-c c i" . consult-cscope-including)
+	      ("C-c c o" . consult-cscope-pop)))
+#+end_src
+
+** Custom variables
+
+- =consult-cscope-program=: filename of =cscope= executable. (default: =cscope=)
+- =consult-cscope-database=: filename of cscope database. (default: =cscope.out=)
+- =consult-cscope-args=: the command line arguments for cscope. (default: =-dL=)
